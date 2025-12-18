@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Mensagem | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Enviar Nova Mensagem</h1>
+        </div>
+    </div>
+    <div class="container">
+        <form action="/mensagens" method="POST">
+            <label for="RemetenteId">Remetente:</label>
+            <select id="RemetenteId" name="RemetenteId" required>
+                <option value="">-- De --</option>
+                {{#each usuarios}}
+                    <option value="{{this.id}}">{{this.nome}}</option>
+                {{/each}}
+            </select>
+            
+            <label for="DestinatarioId">Destinatário:</label>
+            <select id="DestinatarioId" name="DestinatarioId" required>
+                <option value="">-- Para --</option>
+                {{#each usuarios}}
+                    <option value="{{this.id}}">{{this.nome}}</option>
+                {{/each}}
+            </select>
+            
+            <label for="assunto">Assunto:</label>
+            <input type="text" id="assunto" name="assunto">
+            
+            <label for="corpo">Mensagem:</label>
+            <textarea id="corpo" name="corpo" required></textarea>
+            
+            <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+        </form>
+        <a href="/mensagens" class="btn btn-secondary">Voltar para a Caixa de Mensagens</a>
+    </div>
+</body>
+</html>

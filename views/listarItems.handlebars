@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Itens | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Itens para Troca/Doação</h1>
+        </div>
+    </div>
+    
+    <div class="container">
+        <a href="/items/novo" class="btn btn-primary">Cadastrar Novo Item</a>
+        
+        <h2>Itens Cadastrados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Tipo</th>
+                    <th>Categoria</th>
+                    <th>Proprietário</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each itens}}
+                <tr>
+                    <td>{{this.nome}}</td>
+                    <td>{{this.tipo}}</td>
+                    <td>{{this.Categoria.nome}}</td> 
+                    <td>{{this.Usuario.nome}}</td>
+                    <td class="action-buttons">
+                        <a href="/items/{{this.id}}" class="btn btn-view">Ver</a> 
+                        <a href="/items/editar/{{this.id}}" class="btn btn-edit">Editar</a> 
+                        <form method="POST" action="/items/excluir/{{this.id}}" style="display:inline;">
+                            <button type="submit" class="btn btn-delete" onclick="return confirm('Excluir este item?')">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="5" style="text-align: center;">Nenhum item cadastrado.</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+
+        <a href="/" class="btn btn-secondary">Voltar para Home</a>
+    </div>
+</body>
+</html>

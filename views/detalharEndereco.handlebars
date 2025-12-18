@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhe do Endereço | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Detalhes do Endereço</h1>
+        </div>
+    </div>
+    <div class="container">
+        <div class="details-card">
+            <p><strong>Rua:</strong> {{endereco.rua}}, {{endereco.numero}}</p>
+            <p><strong>Cidade/Estado:</strong> {{endereco.cidade}} / {{endereco.estado}}</p>
+            <p><strong>CEP:</strong> {{endereco.cep}}</p>
+            {{#if endereco.Usuario}}
+                <p><strong>Vínculo:</strong> <a href="/usuarios/{{endereco.Usuario.id}}">{{endereco.Usuario.nome}}</a></p>
+            {{else}}
+                <p><strong>Vínculo:</strong> Nenhum usuário associado.</p>
+            {{/if}}
+        </div>
+        <a href="/endereco/editar/{{endereco.id}}" class="btn btn-edit">Editar Endereço</a>
+        <a href="/endereco" class="btn btn-secondary">Voltar para a Lista</a>
+    </div>
+</body>
+</html>

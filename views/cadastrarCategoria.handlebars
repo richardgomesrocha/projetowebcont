@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Categoria | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Cadastrar Nova Categoria</h1>
+        </div>
+    </div>
+    <div class="container">
+        <form action="/categorias" method="POST">
+            <label for="nome">Nome da Categoria:</label>
+            <input type="text" id="nome" name="nome" required>
+            <label for="descricao">Descrição:</label>
+            <textarea id="descricao" name="descricao"></textarea>
+            <button type="submit" class="btn btn-primary">Salvar Categoria</button>
+        </form>
+        <a href="/categorias" class="btn btn-secondary">Voltar para a Lista</a>
+    </div>
+</body>
+</html>

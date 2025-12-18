@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Categoria | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Editar Categoria: {{categoria.nome}}</h1>
+        </div>
+    </div>
+    <div class="container">
+        <form action="/categorias/editar/{{categoria.id}}" method="POST">
+            <label for="nome">Nome da Categoria:</label>
+            <input type="text" id="nome" name="nome" value="{{categoria.nome}}" required>
+            <label for="descricao">Descrição:</label>
+            <textarea id="descricao" name="descricao">{{categoria.descricao}}</textarea>
+            <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+        </form>
+        <a href="/categorias/{{categoria.id}}" class="btn btn-secondary">Cancelar</a>
+    </div>
+</body>
+</html>

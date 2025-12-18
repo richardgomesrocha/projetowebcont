@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Usuários | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="header">
+        <div class="container">
+            <h1>Usuários Cadastrados</h1>
+        </div>
+    </div>
+    
+    <div class="container">
+        
+        <a href="/usuarios/novo" class="btn btn-primary">Cadastrar Novo Usuário</a>
+        
+        <h2>Lista de Usuários</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each usuarios}}
+                <tr>
+                    <td>{{this.id}}</td>
+                    <td>{{this.nome}}</td>
+                    <td>{{this.email}}</td>
+                    <td class="action-buttons">
+                        <a href="/usuarios/{{this.id}}" class="btn btn-view">Ver</a>
+                        <a href="/usuarios/editar/{{this.id}}" class="btn btn-edit">Editar</a>
+                        <form action="/usuarios/excluir/{{this.id}}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-delete">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="4">Nenhum usuário cadastrado.</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+
+        <a href="/" class="btn btn-secondary">Voltar para Home</a>
+    </div>
+
+</body>
+</html>

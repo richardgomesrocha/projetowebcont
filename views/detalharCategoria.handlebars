@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhe da Categoria | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Detalhes da Categoria: {{categoria.nome}}</h1>
+        </div>
+    </div>
+    <div class="container">
+        <div class="details-card">
+            <p><strong>Descrição:</strong> {{categoria.descricao}}</p>
+        </div>
+        <a href="/categorias/editar/{{categoria.id}}" class="btn btn-edit">Editar Categoria</a>
+        <a href="/categorias" class="btn btn-secondary">Voltar para a Lista</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cadastrar Endereço</title>
+    <link rel="stylesheet" href="/style.css"> 
+</head>
+<body>
+    <header>
+        <h1>Cadastrar Novo Endereço</h1>
+        <nav><a href="/">Voltar para Home</a></nav>
+    </header>
+
+    <main>
+        <h2>Preencha os dados do Endereço</h2>
+
+        <form action="/enderecos" method="POST">
+            <label for="logradouro">Logradouro (Rua, Avenida, etc.):</label>
+            <input type="text" id="logradouro" name="logradouro" required><br><br>
+
+            <label for="cep">CEP:</label>
+            <input type="text" id="cep" name="cep" required><br><br>
+            
+            <label for="cidade">Cidade:</label>
+            <input type="text" id="cidade" name="cidade" required><br><br>
+
+            <hr>
+
+            <label for="UsuarioId">Usuário Dono:</label>
+            <select id="UsuarioId" name="UsuarioId" required>
+                <option value="">-- Selecione o Usuário --</option>
+                {{#each usuarios}} 
+                    <option value="{{this.id}}">{{this.nome}}</option>
+                {{/each}}
+            </select>
+            <br><br>
+
+            <button type="submit">Salvar Endereço</button>
+        </form>
+
+        <p><a href="/enderecos">Ver Todos os Endereços</a></p>
+    </main>
+</body>
+</html>

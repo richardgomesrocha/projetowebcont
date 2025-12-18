@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Troca | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Registrar Nova Proposta de Troca</h1>
+        </div>
+    </div>
+    <div class="container">
+        <form action="/trocas" method="POST" class="form-grid">
+            <p>Selecione os itens envolvidos na troca.</p>
+            <label for="ItemOfertadoId">Seu Item Ofertado:</label>
+            <select id="ItemOfertadoId" name="ItemOfertadoId" required>
+                <option value="">-- Selecione o item que você oferece --</option>
+                {{#each itens}}
+                    <option value="{{this.id}}">{{this.titulo}}</option>
+                {{/each}}
+            </select>
+            <label for="ItemDesejadoId">Item Desejado:</label>
+            <select id="ItemDesejadoId" name="ItemDesejadoId" required>
+                <option value="">-- Selecione o item que você deseja --</option>
+                {{#each itens}}
+                    <option value="{{this.id}}">{{this.titulo}}</option>
+                {{/each}}
+            </select>
+            <label for="status">Status Inicial da Troca:</label>
+            <select id="status" name="status">
+                <option value="pendente" selected>Pendente</option>
+                <option value="aceita">Aceita</option>
+                <option value="recusada">Recusada</option>
+                <option value="concluida">Concluída</option>
+            </select>
+            <label for="dataProposta">Data da Proposta (Opcional):</label>
+            <input type="date" id="dataProposta" name="dataProposta">
+            <button type="submit" class="btn btn-primary">Registrar Proposta de Troca</button>
+        </form>
+        <a href="/trocas" class="btn btn-secondary">Voltar para a Lista de Trocas</a>
+    </div>
+</body>
+</html>

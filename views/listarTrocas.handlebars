@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Trocas | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="header">
+        <div class="container">
+            <h1>Gerenciamento de Trocas</h1>
+        </div>
+    </div>
+    
+    <div class="container">
+        
+        <a href="/trocas/novo" class="btn btn-primary">Nova Proposta de Troca</a>
+        
+        <h2>Trocas Registradas</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Item Ofertado</th>
+                    <th>Item Desejado</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each trocas}}
+                <tr>
+                    <td>{{this.ItemOfertado.titulo}}</td>
+                    <td>{{this.ItemDesejado.titulo}}</td>
+                    <td>
+                        <span class="status-badge status-{{this.status}}">
+                            {{this.status}}
+                        </span>
+                    </td>
+                    <td class="action-buttons">
+                        <a href="/trocas/editar/{{this.id}}" class="btn btn-edit">Editar Status</a>
+                        <form method="POST" action="/trocas/excluir/{{this.id}}" style="display:inline;">
+                            <button type="submit" class="btn btn-delete" onclick="return confirm('Excluir esta proposta de troca?')">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="4" style="text-align: center;">Nenhuma proposta de troca encontrada.</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+
+        <a href="/" class="btn btn-secondary">Voltar ao Menu Principal</a>
+    </div>
+
+</body>
+</html>

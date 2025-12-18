@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Mensagens | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="header">
+        <div class="container">
+            <h1>Mensagens do Sistema</h1>
+        </div>
+    </div>
+    
+    <div class="container">
+        
+        <a href="/mensagens/novo" class="btn btn-primary">Nova Mensagem</a>
+        
+        <h2>Mensagens Enviadas/Recebidas</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Remetente</th>
+                    <th>Destinatário</th>
+                    <th>Conteúdo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each mensagens}}
+                <tr>
+                    <td>{{id}}</td>
+                    <td>{{Remetente.nome}} (ID: {{Remetente.id}})</td>
+                    <td>{{Destinatario.nome}} (ID: {{Destinatario.id}})</td>
+                    <td>{{conteudo}}</td>
+                    <td class="action-buttons">
+                        <form method="POST" action="/mensagens/excluir/{{id}}" style="display:inline;">
+                            <button type="submit" class="btn btn-delete">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="5">Nenhuma mensagem encontrada.</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+
+        <a href="/" class="btn btn-secondary">Voltar ao Menu Principal</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cadastrar Avaliação</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Nova Avaliação</h1>
+    <form action="/avaliacoes" method="POST">
+        <label for="AvaliadorId">Seu Nome:</label>
+        <select id="AvaliadorId" name="AvaliadorId" required>
+            {{#each usuarios}}
+                <option value="{{this.id}}">{{this.nome}}</option>
+            {{/each}}
+        </select><br><br>
+
+        <label for="nota">Nota:</label>
+        <select id="nota" name="nota" required>
+            <option value="5">5 - Excelente</option>
+            <option value="4">4 - Muito Bom</option>
+            <option value="3">3 - Bom</option>
+            <option value="2">2 - Regular</option>
+            <option value="1">1 - Ruim</option>
+        </select><br><br>
+
+        <label for="comentario">Comentário:</label>
+        <textarea id="comentario" name="comentario"></textarea><br><br>
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>

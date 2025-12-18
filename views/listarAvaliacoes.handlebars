@@ -1,0 +1,61 @@
+<link rel="stylesheet" href="/style.css">
+<h2>Lista de Avaliações</h2>
+
+<p>
+    <a href="/avaliacoes/novo" class="btn-novo">Nova Avaliação</a>
+</p>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nota</th>
+            <th>Comentário</th>
+            <th>Avaliador</th>
+            <th>Item Avaliado</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each avaliacoes}}
+        <tr>
+            <td>{{this.id}}</td>
+            <td>
+                {{#if (eq this.nota 5)}}{{/if}}
+                {{#if (eq this.nota 4)}}{{/if}}
+                {{#if (eq this.nota 3)}}{{/if}}
+                {{#if (eq this.nota 2)}}{{/if}}
+                {{#if (eq this.nota 1)}}{{/if}}
+            </td>
+            <td>{{this.comentario}}</td>
+            <td>
+                {{this.Avaliador.nome}}
+            </td>
+            <td>
+                {{#if this.Item}}
+                    <a href="/itens/{{this.Item.id}}">{{this.Item.nome}}</a>
+                {{else}}
+                    N/A
+                {{/if}}
+            </td>
+            <td>
+                <a href="/avaliacoes/{{this.id}}">Detalhes</a> | 
+                <a href="/avaliacoes/editar/{{this.id}}">Editar</a> | 
+                <form action="/avaliacoes/excluir/{{this.id}}" method="POST" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Tem certeza que deseja excluir esta avaliação?')">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+{{#unless avaliacoes}}
+    <p>Nenhuma avaliação encontrada.</p>
+{{/unless}}
+
+<style>
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { padding: 10px; text-align: left; border: 1px solid #ccc; }
+    .btn-novo { display: inline-block; padding: 8px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px; }
+</style>

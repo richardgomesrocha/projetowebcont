@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cadastrar Item</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <h1>Cadastrar Novo Item</h1>
+        <nav><a href="/">Voltar para Home</a></nav>
+    </header>
+
+    <main>
+        <h2>Preencha os dados do Item</h2>
+
+        <form action="/items" method="POST">
+            
+            <label for="UsuarioId">Dono do Item (Usuário):</label>
+            <select id="UsuarioId" name="UsuarioId" required>
+                <option value="">-- Selecione o Dono --</option>
+                {{#each usuarios}}
+                    <option value="{{this.id}}">{{this.nome}}</option>
+                {{/each}}
+            </select>
+            <br><br>
+
+            <label for="CategoriaId">Categoria:</label>
+            <select id="CategoriaId" name="CategoriaId" required>
+                <option value="">-- Selecione a Categoria --</option>
+                {{#each categorias}}
+                    <option value="{{this.id}}">{{this.nome}}</option>
+                {{/each}}
+            </select>
+            <br><br>
+
+            <label for="nome">Nome do Item:</label>
+            <input type="text" id="nome" name="nome" required><br><br>
+
+            <label for="descricao">Descrição:</label>
+            <textarea id="descricao" name="descricao"></textarea><br><br>
+
+            <button type="submit">Cadastrar Item</button>
+        </form>
+
+        <p><a href="/items">Ver Todos os Itens</a></p>
+    </main>
+</body>
+</html>

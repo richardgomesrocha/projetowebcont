@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Categorias | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="header">
+        <div class="container">
+            <h1>Gerenciamento de Categorias</h1>
+        </div>
+    </div>
+    
+    <div class="container">
+        
+        <a href="/categorias/novo" class="btn btn-primary">Nova Categoria</a>
+        
+        <h2>Categorias Registradas</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each categorias}}
+                <tr>
+                    <td>{{nome}}</td>
+                    <td class="action-buttons">
+                        <a href="/categorias/editar/{{id}}" class="btn btn-edit">Editar</a>
+                        <form method="POST" action="/categorias/excluir/{{id}}" style="display:inline;">
+                        <button type="submit" class="btn btn-delete">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="3">Nenhuma categoria encontrada.</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+
+        <a href="/" class="btn btn-secondary">Voltar ao Menu Principal</a>
+    </div>
+
+</body>
+</html>

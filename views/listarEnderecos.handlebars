@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Endereços | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="header">
+        <div class="container">
+            <h1>Gerenciamento de Endereços</h1>
+        </div>
+    </div>
+    
+    <div class="container">
+        
+        <a href="/enderecos/novo" class="btn btn-primary">Novo Endereço</a>
+        
+        <h2>Endereços Registrados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rua</th>
+                    <th>Cidade</th>
+                    <th>Estado</th>
+                    <th>Usuário Associado</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each enderecos}}
+                <tr>
+                    <td>{{this.rua}}</td>
+                    <td>{{this.cidade}}</td>
+                    <td>{{this.estado}}</td>
+                    <td>{{this.Usuario.nome}}</td>
+                    <td class="action-buttons">
+                        <a href="/enderecos/editar/{{this.id}}" class="btn btn-edit">Editar</a>
+                        <form method="POST" action="/enderecos/excluir/{{this.id}}" style="display:inline;">
+                            <button type="submit" class="btn btn-delete" onclick="return confirm('Tem certeza que deseja excluir este endereço?')">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="5" style="text-align: center;">Nenhum endereço encontrado.</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+
+        <a href="/" class="btn btn-secondary">Voltar ao Menu Principal</a>
+    </div>
+
+</body>
+</html>

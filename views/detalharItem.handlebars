@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Item | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>{{item.nome}}</h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="details-card">
+            <p><strong>Descrição:</strong> {{item.descricao}}</p>
+            <p><strong>Categoria:</strong> {{item.Categoria.nome}}</p>
+            <p><strong>Dono:</strong> {{item.Usuario.nome}}</p>
+        </div>
+
+        <hr>
+        <h3>Comentários</h3>
+
+        {{#if item.Comentarios}}
+            <ul class="comment-list">
+                {{#each item.Comentarios}}
+                    <li>
+                        <strong>{{this.Autor.nome}}:</strong> {{this.conteudo}}
+                        <form action="/comentarios/excluir/{{this.id}}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn-delete-small" onclick="return confirm('Excluir comentário?')">Excluir</button>
+                        </form>
+                    </li>
+                {{/each}}
+            </ul>
+        {{else}}
+            <p>Nenhum comentário ainda.</p>
+        {{/if}}
+
+        <div class="form-section">
+            <h4>Adicionar Comentário</h4>
+            <form action="/comentarios" method="POST">
+                <input type="hidden" name="ItemId" value="{{item.id}}">
+                
+                <label for="UsuarioId">Comentar como:</label>
+                <select id="UsuarioId" name="UsuarioId" required>
+                    <option value="">-- Usuários --</option>
+                    {{#each usuarios}}
+                        <option value="{{this.id}}">{{this.nome}}</option>
+                    {{/each}}
+                </select>
+
+                <label for="conteudo">Sua mensagem:</label>
+                <textarea id="conteudo" name="conteudo" required></textarea>
+                
+                <button type="submit" class="btn btn-primary">Enviar Comentário</button>
+            </form>
+        </div>
+
+        <br>
+        <a href="/items" class="btn btn-secondary">Voltar para Lista</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar Avaliação</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <h1>Editar Avaliação #{{avaliacao.id}}</h1>
+        <nav><a href="/">Voltar para Home</a></nav>
+    </header>
+
+    <main>
+        <h2>Modificar Avaliação de {{avaliacao.Avaliador.nome}}</h2>
+
+        <form action="/avaliacoes/editar/{{avaliacao.id}}" method="POST">
+            
+            <label for="AvaliadorId">ID do Avaliador (Seu ID):</label>
+            <input type="number" id="AvaliadorId" name="AvaliadorId" value="{{avaliacao.AvaliadorId}}" required readonly><br><br>
+
+            <label for="ItemId">ID do Item Avaliado (Opcional):</label>
+            <input type="number" id="ItemId" name="ItemId" value="{{avaliacao.ItemId}}"><br><br>
+
+            <label for="nota">Nota (1 a 5):</label>
+            <select id="nota" name="nota" required>
+        
+                <option value="5" {{#if (eq avaliacao.nota 5)}}selected{{/if}}>5 - Excelente </option>
+                <option value="4" {{#if (eq avaliacao.nota 4)}}selected{{/if}}>4 - Muito Bom </option>
+                <option value="3" {{#if (eq avaliacao.nota 3)}}selected{{/if}}>3 - Bom </option>
+                <option value="2" {{#if (eq avaliacao.nota 2)}}selected{{/if}}>2 - Regular </option>
+                <option value="1" {{#if (eq avaliacao.nota 1)}}selected{{/if}}>1 - Ruim </option>
+            </select><br><br>
+            
+            <label for="comentario">Comentário:</label>
+            <textarea id="comentario" name="comentario" rows="4">{{avaliacao.comentario}}</textarea><br><br>
+
+            <button type="submit">Atualizar Avaliação</button>
+        </form>
+
+        <p><a href="/avaliacoes">Ver Todas as Avaliações</a></p>
+    </main>
+</body>
+</html>

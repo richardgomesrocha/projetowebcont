@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Status da Troca | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Editar Status da Troca (ID: {{troca.id}})</h1>
+        </div>
+    </div>
+    <div class="container">
+        <p>A única alteração permitida é o status da negociação.</p>
+        <form action="/trocas/editar/{{troca.id}}" method="POST">
+            <label for="status">Status Atual:</label>
+            <select id="status" name="status" required>
+                {{#each statusOpcoes}}
+                    <option value="{{this}}" {{#if (eq this ../troca.status)}}selected{{/if}}>
+                        {{this}}
+                    </option>
+                {{/each}}
+            </select>
+            <button type="submit" class="btn btn-primary">Salvar Status</button>
+        </form>
+        <a href="/trocas/{{troca.id}}" class="btn btn-secondary">Cancelar</a>
+    </div>
+</body>
+</html>

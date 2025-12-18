@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhe da Troca | REuse</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Detalhes da Troca (ID: {{troca.id}})</h1>
+        </div>
+    </div>
+    <div class="container">
+        <div class="details-card">
+            <p><strong>Status:</strong> {{troca.status}}</p>
+            <p><strong>Data da Proposta:</strong> {{troca.dataProposta}}</p>
+            <h3>Itens Envolvidos</h3>
+            {{#if troca.ItemOfertado}}
+                <p><strong>Item Ofertado:</strong> <a href="/itens/{{troca.ItemOfertado.id}}">{{troca.ItemOfertado.titulo}}</a></p>
+            {{/if}}
+            {{#if troca.ItemDesejado}}
+                <p><strong>Item Desejado:</strong> <a href="/itens/{{troca.ItemDesejado.id}}">{{troca.ItemDesejado.titulo}}</a></p>
+            {{/if}}
+        </div>
+        <a href="/trocas/editar/{{troca.id}}" class="btn btn-edit">Atualizar Status</a>
+        <a href="/trocas" class="btn btn-secondary">Voltar para a Lista</a>
+    </div>
+</body>
+</html>
